@@ -1,69 +1,54 @@
-# React + TypeScript + Vite
+# Country Border Prediction App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This React app lets users **draw a country border** on a canvas and then predicts which country it represents using a **TensorFlow.js model**.  
+Users can also send feedback about the prediction to a **Supabase database**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- 🎨 **Canvas drawing** – Draw a country border.  
+- 🤖 **Prediction** – Click **Predict** to classify the drawing using a TensorFlow.js model.  
+- 📝 **Feedback system** – Select the correct country (if prediction was wrong) and submit feedback. Feedback is saved in Supabase.  
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Project Structure
+```plaintext
+country-draw/
+├── public/model                # Model files
+├── src/                        # All project files
+├────── utils/supabaseHelper   # Supabase helper
+├────── App.tsx       
+├── package.json
+└── README.md                   
+```
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Setup
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 1. Install dependencies
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Configure Supabase
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Create a file at `src/supabaseClient.ts` with the following content:
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```ts
+import { createClient } from "@supabase/supabase-js";
+
+const supabaseUrl = "<YOUR_SUPABASE_URL>";
+const supabaseAnonKey = "<YOUR_SUPABASE_ANON_KEY>";
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 ```
+
+### 3. Run the app
+
+```bash
+npm run dev
+```
+The app will be available at http://localhost:5174.

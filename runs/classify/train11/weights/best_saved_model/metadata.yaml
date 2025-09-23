@@ -1,0 +1,69 @@
+description: Ultralytics YOLOv8n-cls model trained on ./dataset
+author: Ultralytics
+date: '2025-09-19T09:44:58.309293'
+version: 8.3.196
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 1
+task: classify
+batch: 1
+imgsz:
+- 224
+- 224
+names:
+  0: Argentina
+  1: Australia
+  2: Austria
+  3: Bangladesh
+  4: Belgium
+  5: Brazil
+  6: Canada
+  7: Chile
+  8: China
+  9: Czech_Republic
+  10: Denmark
+  11: Egypt
+  12: Finland
+  13: France
+  14: Germany
+  15: Greece
+  16: Hungary
+  17: India
+  18: Indonesia
+  19: Iran
+  20: Israel
+  21: Italy
+  22: Japan
+  23: Kenya
+  24: Malaysia
+  25: Mexico
+  26: Morocco
+  27: Netherlands
+  28: New_Zealand
+  29: Nigeria
+  30: Norway
+  31: Pakistan
+  32: Philippines
+  33: Poland
+  34: Portugal
+  35: Russia
+  36: Saudi_Arabia
+  37: Singapore
+  38: South_Africa
+  39: South_Korea
+  40: Spain
+  41: Sweden
+  42: Switzerland
+  43: Thailand
+  44: Turkey
+  45: Ukraine
+  46: United_Arab_Emirates
+  47: United_Kingdom
+  48: United_States
+  49: Vietnam
+args:
+  batch: 1
+  half: false
+  int8: false
+  nms: false
+channels: 3

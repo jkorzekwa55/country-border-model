@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+supabaseClient.ts
+
+node_modules/
+.env
+build/
