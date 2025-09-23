@@ -15,7 +15,7 @@ export async function saveFeedback(dataURL: string, label: string, predictedCoun
   const blob = dataURLtoBlob(dataURL);
   const fileName = `drawings/${label.replace(" ", "_")}_${Date.now()}.png`
 
-  const { data: storageData, error: storageError } = await supabase.storage
+  const { data: _, error: storageError } = await supabase.storage
     .from('user_drawings')
     .upload(fileName, blob);
 
