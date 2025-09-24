@@ -1,4 +1,5 @@
 # Country Border Recognition Project
+[![View Demo](https://img.shields.io/badge/Demo-GitHub%20Pages-blue)](https://jkorzekwa55.github.io/country-border-model/)
 
 This project combines **deep learning** and a **web application** to recognize country borders drawn by users.  
 A model trained on custom sketch datasets predicts which country the user drew, and a React-based web app allows them to provide feedback.
