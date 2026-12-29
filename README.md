@@ -46,7 +46,9 @@ The current model supports **50 countries**, but the long-term goal is to scale 
 country-border-model/
 │── boundaries_model.ipynb  # Notebook for training and tuning
 │── transform_geojson.py    # Script to generate validation data from GeoJSON
-│── transform_images.py     # Script to generate training data from /images folder with sketches
+│── transform_images.py     # Script to generate training data from the drawings in /sketches
+│── sketches/               # Original hand drawings
+│── images/                 # Real country borders from GeoBoundaries
 │── dataset/                # Custom dataset (train + validation)
 │── runs/classify/train11/  # Model training outputs (weights, logs, metrics)
 │── country-draw/           # React app for user interaction
