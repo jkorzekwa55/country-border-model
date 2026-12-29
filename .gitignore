@@ -1,0 +1,17 @@
+# macOS
+.DS_Store
+
+# Large source data (geoBoundaries.geojson can be downloaded from geoboundaries.org)
+geoBoundaries.geojson
+version1/
+
+# Training runs, except the one used by the app
+runs/classify/*
+!runs/classify/train11/
+
+# Base weights (downloaded by Ultralytics) and model conversion leftovers
+/yolov8n*.pt
+calibration_image_sample_data_*.npy
+
+# Temporary files from transform_geojson.py
+temp/
