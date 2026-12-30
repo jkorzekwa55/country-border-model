@@ -4,7 +4,7 @@ transform_images.py
 Creates the training images from the original hand drawings in `./sketches`.
 
 For each drawing (`sketches/<Country>/<name>.png`) it saves the original plus
-nine altered copies to `./dataset_v2/train/<Country>/<name>_<0-9>.png`.
+nine altered copies to `./dataset/train/<Country>/<name>_<0-9>.png`.
 
 Each copy is:
 1. Randomly rotated and tilted, with the gaps filled in white.
@@ -26,7 +26,7 @@ import torchvision.transforms as T
 from PIL import Image
 
 SOURCE = Path("sketches")
-OUTPUT = Path("dataset_v2/train")
+OUTPUT = Path("dataset/train")
 COPIES = 9
 SEED = 0
 

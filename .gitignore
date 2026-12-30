@@ -5,13 +5,16 @@
 geoBoundaries.geojson
 version1/
 
-# Training runs, except the one used by the app
+# Training runs, except the first model and the one used by the app
 runs/classify/*
 !runs/classify/train11/
+!runs/classify/v2_no_mirror/
+last.pt
 
 # Base weights (downloaded by Ultralytics) and model conversion leftovers
 /yolov8n*.pt
 calibration_image_sample_data_*.npy
 
-# Temporary files from transform_geojson.py
-temp/
+# Rebuilt automatically
+*.cache
+__pycache__/

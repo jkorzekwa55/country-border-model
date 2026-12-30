@@ -7,16 +7,17 @@ A model trained on custom sketch datasets predicts which country the user drew, 
 
 ## 📊 Dataset
 
-The dataset was created manually and includes:
+The dataset covers 50 countries and is built from hand drawings and real borders:
 
-- **Real sketches** of country borders.  
-- **Augmented sketches** (rotation, scaling, noise, etc.) to improve generalization.  
-    - This augemnted skecthes were 
-- **Validation set** containing:
-  - Real sketches.
-  - Real borders generated from **GeoJSON** files.  
-    - These GeoJSON files were obtained from [GeoBoundaries](https://www.geoboundaries.org).  
-    - A preprocessing script, [`transform_geojson.py`](./transform_geojson.py), was used to transform them into usable sketches.
+- **Training (1,990 images):** 199 original hand drawings from [`sketches/`](./sketches), plus nine altered copies of each (rotation, perspective, line thickness, blur, pencil effect).
+  - Created by [`transform_images.py`](./transform_images.py).
+- **Validation (85 images):** 49 separate hand drawings from [`sketches_val/`](./sketches_val) and 36 real borders from [`images/`](./images).
+  - Created by [`transform_validation.py`](./transform_validation.py).
+  - The real borders come from [GeoBoundaries](https://www.geoboundaries.org).
+
+Every image is centred and rescaled to 224x224 without stretching. The app does the same to the user's drawing, in [`normalizeDrawing.ts`](./country-draw/src/utils/normalizeDrawing.ts), so the two must be kept in sync.
+
+Both scripts stop if their output folder already exists. To rebuild the dataset, remove `dataset/train` and `dataset/val` first.
 
 Dataset is organized as:
 ```
@@ -32,7 +33,9 @@ Dataset is organized as:
 - Base model: [`YOLOv8n-cls`](https://docs.ultralytics.com/tasks/classification/) (classification model).  
 - Framework: [Ultralytics YOLO](https://github.com/ultralytics/ultralytics).  
 - Training performed on the custom dataset with 50 countries as target classes.  
-- Training outputs (weights, metrics, logs) are stored in: /runs/classify/train11/
+- Mirroring is turned off (`fliplr=0.0`), because a mirrored country is a different shape.  
+- Training outputs (weights, metrics, logs) are stored in: /runs/classify/v2_no_mirror/
+- Validation accuracy: 95% first guess (81 of 85) and 98% top 5. In the app, the converted model gets 93% (79 of 85).  
 - Main training and tuning experiments are documented in:  
   - [`boundaries_model.ipynb`](./boundaries_model.ipynb)
 
@@ -45,12 +48,14 @@ The current model supports **50 countries**, but the long-term goal is to scale 
 ```
 country-border-model/
 │── boundaries_model.ipynb  # Notebook for training and tuning
-│── transform_geojson.py    # Script to generate validation data from GeoJSON
 │── transform_images.py     # Script to generate training data from the drawings in /sketches
-│── sketches/               # Original hand drawings
+│── transform_validation.py # Script to generate validation data from /sketches_val and /images
+│── sketches/               # Original hand drawings for training
+│── sketches_val/           # Original hand drawings for validation
 │── images/                 # Real country borders from GeoBoundaries
 │── dataset/                # Custom dataset (train + validation)
-│── runs/classify/train11/  # Model training outputs (weights, logs, metrics)
+│── runs/classify/v2_no_mirror/  # Outputs of the model used by the app
+│── runs/classify/train11/  # Outputs of the previous model
 │── country-draw/           # React app for user interaction
 │── README.md               # This file
 ```

@@ -1,7 +1,7 @@
 """
 transform_validation.py
 
-Creates the validation images in `./dataset_v2/val/<Country>/`:
+Creates the validation images in `./dataset/val/<Country>/`:
 
 - `<Country>_sketch.png`: the hand-drawn validation sketch (from `./sketches_val`)
 - `<Country>_border.png`: the real border (from `./images`), not stretched
@@ -18,7 +18,7 @@ from transform_images import normalize_drawing
 
 SKETCHES = Path("sketches_val")
 BORDERS = Path("images")
-OUTPUT = Path("dataset_v2/val")
+OUTPUT = Path("dataset/val")
 
 # Countries whose real border is used for validation
 BORDER_COUNTRIES = [
