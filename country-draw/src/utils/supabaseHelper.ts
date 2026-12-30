@@ -19,9 +19,7 @@ export async function saveFeedback(dataURL: string, label: string, predictedCoun
     .from('user_drawings')
     .upload(fileName, blob);
 
-  if (storageError) {
-    console.log('Upload error', storageError);
-  }
+  if (storageError) throw storageError;
 
   const { data } = supabase.storage
     .from('user_drawings')
@@ -31,6 +29,5 @@ export async function saveFeedback(dataURL: string, label: string, predictedCoun
     .from('user_feedback')
     .insert([ {image_url: data.publicUrl, label, predicted_countries: predictedCountries}])
 
-  if (error) console.error('DB insert error:', error);
-  else console.log('Feedback saved successfully!');
+  if (error) throw error;
 }

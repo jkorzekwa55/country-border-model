@@ -3,6 +3,7 @@ import './App.css'
 import * as tf from "@tensorflow/tfjs";
 import { CLASS_NAMES } from './classes';
 import { saveFeedback } from './utils/supabaseHelper';
+import { normalizeDrawing } from './utils/normalizeDrawing';
 
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement|null>(null);
@@ -43,21 +44,31 @@ export default function App() {
   }, [])
 
   // Drawing handlers
-  const startDrawing = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!ctxRef.current) return;
+  // Convert the pointer position to canvas pixels, even if the canvas is shown smaller
+  const getPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = e.currentTarget;
+    const scale = canvas.width / canvas.clientWidth;
+    return { x: e.nativeEvent.offsetX * scale, y: e.nativeEvent.offsetY * scale };
+  };
+
+  const startDrawing = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!ctxRef.current || !e.isPrimary) return; // ignore a second finger
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const { x, y } = getPoint(e);
     ctxRef.current.beginPath();
-    ctxRef.current.moveTo(e.nativeEvent.offsetX, e.nativeEvent.offsetY);
+    ctxRef.current.moveTo(x, y);
     setDrawing(true);
   };
 
-  const draw = (e: React.MouseEvent<HTMLCanvasElement>) => {
-    if (!drawing || !ctxRef.current) return;
-    ctxRef.current.lineTo(e.nativeEvent.offsetX, e.nativeEvent.offsetY);
+  const draw = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!drawing || !ctxRef.current || !e.isPrimary) return;
+    const { x, y } = getPoint(e);
+    ctxRef.current.lineTo(x, y);
     ctxRef.current.stroke();
   };
 
-  const stopDrawing = () => {
-    if (!ctxRef.current) return;
+  const stopDrawing = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!ctxRef.current || !e.isPrimary) return;
     ctxRef.current.closePath();
     setDrawing(false);
   };
@@ -89,8 +100,11 @@ export default function App() {
   // Predictions
   const handlePredict = async () => {
     if (!model || !canvasRef.current) return;
+    
+    const normalized = normalizeDrawing(canvasRef.current);
+    if (!normalized) return; // empty canvas
+    const imgTensor = tf.browser.fromPixels(normalized);
 
-    const imgTensor = tf.browser.fromPixels(canvasRef.current);
     let input = tf.image.resizeBilinear(imgTensor, [224, 224]);
     input = input.toFloat().div(tf.scalar(255));
     input = input.expandDims(0);
@@ -117,10 +131,10 @@ export default function App() {
 
         <canvas
           ref={canvasRef}
-          onMouseDown={startDrawing}
-          onMouseMove={draw}
-          onMouseUp={stopDrawing}
-          onMouseLeave={stopDrawing}
+          onPointerDown={startDrawing}
+          onPointerMove={draw}
+          onPointerUp={stopDrawing}
+          onPointerCancel={stopDrawing}
           className="canvas"
         />
 
